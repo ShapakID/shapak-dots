@@ -21,6 +21,8 @@ hl.exec_cmd("eww open bar_widget")
 hl.exec_cmd("~/.config/eww/scripts/getvol.sh")
 hl.exec_cmd("~/.config/hypr/scripts/set-eww-vars.sh")
 hl.exec_cmd("~/.config/eww/scripts/workspace.sh")
+hl.exec_cmd("~/.config/eww/scripts/pfp-anim.sh")
+hl.exec_cmd("~/.config/hypr/scripts/dashboard.sh")
 hl.exec_cmd("hyprpaper &")
 hl.exec_cmd("hypridle")
 hl.exec_cmd("~/.config/hypr/scripts/text_animation/anitext.sh")
@@ -211,6 +213,9 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("grim -g \"$(slurp)\" ~/Pictures/Screenshots/screenshot.jpg"))
+hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"))
+hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd("~/.config/hypr/scripts/emoji.sh"))
+hl.bind("SUPER_L", hl.dsp.exec_cmd("~/.config/eww/scripts/usrctl.sh"), { release = true })
 local closeWindowBind = hl.bind(mainMod .. " + E", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("kitty ranger"))
@@ -246,10 +251,14 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
+-- Acer Nitro ANV15-52: F1/F2/F3 send plain F-keys, map them to volume
+hl.bind("F3", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+"), { locked = true, repeating = true })
+hl.bind("F2", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"),      { locked = true, repeating = true })
+hl.bind("F1", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl s 10%+"),                  { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl s 10%-"),                  { locked = true, repeating = true })
 
@@ -309,3 +318,11 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- Dashboard workspace 1
+hl.window_rule({ name = "dash-fetch", match = { class = "dash-fetch" }, workspace = "1 silent", float = true, size = "540 270", move = "20 60" })
+hl.window_rule({ name = "dash-clock", match = { class = "dash-clock" }, workspace = "1 silent", float = true, size = "540 290", move = "20 355" })
+hl.window_rule({ name = "dash-matrix", match = { class = "dash-matrix" }, workspace = "1 silent", float = true, size = "540 370", move = "20 670" })
+hl.window_rule({ name = "dash-art", match = { class = "dash-art" }, workspace = "1 silent", float = true, size = "780 780", move = "1060 150" })
+
+hl.window_rule({ name = "cava-win", match = { class = "cava-win" }, workspace = "2 silent", float = true, size = "946 500", move = "8 572" })

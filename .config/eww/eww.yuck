@@ -28,10 +28,10 @@
                         (volume)
                         (ram)
                         (battery)
-                        (eventbox :onhoverlost "bash -c '/usr/bin/eww update keyrev=false && /usr/bin/eww update keyhov=false && /usr/bin/eww update wifirev=false && /usr/bin/eww update wifihov=false'"
+                        (eventbox :onhoverlost "bash -c 'eww update keyrev=false && eww update keyhov=false && eww update wifirev=false && eww update wifihov=false'"
                                   (wifi)
                         )
-                        (eventbox :onhoverlost "bash -c '/usr/bin/eww update keyrev=false && /usr/bin/eww update keyhov=false && /usr/bin/eww update wifirev=false && /usr/bin/eww update wifihov=false'"
+                        (eventbox :onhoverlost "bash -c 'eww update keyrev=false && eww update keyhov=false && eww update wifirev=false && eww update wifihov=false'"
                                   (keyboard)
                         )
               )
@@ -55,7 +55,7 @@
          )
          (eventbox :class "tray-button"
                    :width 20
-                   :onclick "${trayrev==false?"/usr/bin/eww update trayrev=true":"/usr/bin/eww update trayrev=false"}"
+                   :onclick "${trayrev==false?"eww update trayrev=true":"eww update trayrev=false"}"
                    :cursor "pointer"
                    (label :class "tray-text" :text "${trayrev==false?"‹":"›"}")         
          )
@@ -63,15 +63,20 @@
 )
 
 (defvar volrev false)
-(defvar volico "󰕾")
+(defvar pfpimg "./reina-0.png")
+(defvar volico "")
 
 (defwidget volume []
-    (box :class "volume-short"
-        (box :orientation "h"
-             :space-evenly false
-             (label :text "${volico} " :style "margin-right:1px;")
-             (label :class "bsht" 
-                    :text "${get_vol}%")
+    (eventbox :onclick "./scripts/usrctl.sh"
+              :onscroll "./scripts/volscroll.sh {}"
+              :cursor "pointer"
+        (box :class "volume-short"
+            (box :orientation "h"
+                 :space-evenly false
+                 (label :text "${volico} " :style "margin-right:1px;")
+                 (label :class "bsht"
+                        :text "${get_vol}%")
+            )
         )
     )
 )
@@ -80,7 +85,7 @@
     (box :class "ram-short"
         (box :orientation "h"
              :space-evenly false
-             (label :text " ")
+             (label :text "RAM ")
              (label :class "bsht" 
                     :text "${round(EWW_RAM.used_mem_perc,0)}%")
         )
@@ -116,7 +121,7 @@
     (box :class "wifi"
         (eventbox :cursor "pointer"
                   :onhover "./scripts/wifi-delay.sh"
-                  :onhoverlost "bash -c '/usr/bin/eww update wifirev=false && /usr/bin/eww update wifihov=false'"
+                  :onhoverlost "bash -c 'eww update wifirev=false && eww update wifihov=false'"
                   :onclick "${ctlrev==true?"./scripts/usrctl.sh && ./scripts/wifictl.sh":"./scripts/wifictl.sh"}"
                   (box :orientation "h"
                        :space-evenly false
@@ -171,7 +176,7 @@
               (revealer :reveal {wificonfigrev}
                         :transition "slidedown"
                         :duration "350ms"
-                        (eventbox :onhoverlost "/usr/bin/eww update wificonfigrev=false"
+                        (eventbox :onhoverlost "eww update wificonfigrev=false"
                                   (box :class "wifictl-container"
                                        :space-evenly false
                                        :orientation "v"
@@ -187,7 +192,7 @@
                                                    :space-evenly false
                                                    :class "iwifi"
                                                    :height 30
-                                                   :onaccept "/usr/bin/eww update wificonfigrev=false && nmcli device wifi connect \"${wifissidrev}\" password \"{}\""
+                                                   :onaccept "eww update wificonfigrev=false && nmcli device wifi connect \"${wifissidrev}\" password \"{}\""
                                             ))
                                        )
                                        (box :orientation "h"
@@ -197,12 +202,12 @@
                                             (eventbox :cursor "pointer"
                                                       :height 30
                                                       :class "wifi-buttons"
-                                                      :onclick "/usr/bin/eww update wificonfigrev=false && nmcli device wifi connect \"${wifissidrev}\""
+                                                      :onclick "eww update wificonfigrev=false && nmcli device wifi connect \"${wifissidrev}\""
                                                       (label :text "Connect")
                                             )
                                             (eventbox :cursor "pointer"
                                                       :class "wifi-buttons"
-                                                      :onclick "/usr/bin/eww update wificonfigrev=false && nmcli connection delete \"${wifissidrev}\""
+                                                      :onclick "eww update wificonfigrev=false && nmcli connection delete \"${wifissidrev}\""
                                                       (label :text "Remove")
                                             )
                                        )
@@ -212,13 +217,13 @@
                                             :class "wifi-bcon"
                                             (eventbox :cursor "pointer"
                                                       :class "wifi-buttons"
-                                                      :onclick "/usr/bin/eww update wificonfigrev=false && ./scripts/wifi-disconnect.sh"
+                                                      :onclick "eww update wificonfigrev=false && ./scripts/wifi-disconnect.sh"
                                                       :height 30
                                                       (label :text "Disconnect")
                                             )
                                             (eventbox :cursor "pointer"
                                                       :class "wifi-buttons"
-                                                      :onclick "/usr/bin/eww update wificonfigrev=false && nmcli connection delete \"${wifissidrev}\""
+                                                      :onclick "eww update wificonfigrev=false && nmcli connection delete \"${wifissidrev}\""
                                                       (label :text "Remove")
                                             )
                                        )
@@ -235,7 +240,7 @@
 
 (defwidget wifi-option [ssid auto inuse]
     (eventbox :cursor "pointer"
-              :onclick "/usr/bin/eww update wificonfigrev=false && /usr/bin/eww update wificonfigrev=true && /usr/bin/eww update wificlass=${auto==false?"1":inuse==false?"2":"3"} && /usr/bin/eww update wifissidrev=\"${ssid}\""
+              :onclick "eww update wificonfigrev=false && eww update wificonfigrev=true && eww update wificlass=${auto==false?"1":inuse==false?"2":"3"} && eww update wifissidrev=\"${ssid}\""
               (box :class "wifi-option-box"
                    :orientation "v"
                    (box :class "wifi-ssid"
@@ -277,7 +282,7 @@
 (defwidget keyboard []
     (box :class "keyboard"
         (eventbox :onhover "./scripts/kb-delay.sh"
-                  :onhoverlost "bash -c '/usr/bin/eww update keyrev=false && /usr/bin/eww update keyhov=false'"
+                  :onhoverlost "bash -c 'eww update keyrev=false && eww update keyhov=false'"
                   :onclick "~/.config/hypr/scripts/kb-switch.sh next"
                   :cursor "pointer"
                   (box :orientation "h"
@@ -310,7 +315,7 @@
 (defwidget menu []
     (button-module :class "menu"
                    :subclass "menu-eventbox"
-                   :icon " "
+                   :icon " "
                    :cmd "~/.config/eww/scripts/menuctl.sh"
     )
 )
@@ -388,7 +393,7 @@
          (eventbox :onclick '${wifictlrev == true ? "bash -c \"./scripts/wifictl.sh & sleep 0.233 && ./scripts/usrctl.sh &\"" : "./scripts/usrctl.sh"}'
                    :cursor "pointer"
                    :class "power-eventbox"
-                   (label :text "󰻃 ")
+                   (label :text " ")
          )
     )
 )
@@ -513,7 +518,7 @@
                         :space-evenly false
                         :valign "start"
                         :halign "start"
-                        (box :class "pfp")
+                        (image :class "pfp" :path pfpimg :image-width 90 :image-height 90 :preserve-aspect-ratio true)
                         (box :class "pfp-text"
                              :orientation "v"
                              :space-evenly false
@@ -554,7 +559,7 @@
                                             :class "suspend"
                                             :onclick "systemctl suspend"
                                             :tooltip " Sleep "
-                                            (label :text "󰒲")
+                                            (label :text "")
                                   )
                                   (eventbox :cursor "pointer"
                                             :class "hibernate"
@@ -600,7 +605,7 @@
                                                     :value {round(EWW_CPU.avg,10)}
                                                     :thickness 5
                                                     (box :class "cpuico"
-                                                        (label :text " ")
+                                                        (label :text "CPU")
                                                     )
                                            )
                                  )
@@ -810,7 +815,7 @@
     :stacking "bg"
     :geometry (geometry :anchor "top center"
                         :width "99.5%"
-                        :height "3.425%"
+                        :height "4.2%"
     )
     :exclusive true
     (bar)
