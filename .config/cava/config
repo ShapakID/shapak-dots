@@ -3,6 +3,8 @@ framerate = 60
 bars = 0
 bar_width = 1
 bar_spacing = 1
+sensitivity = 300
+autosens = 0
 
 [color]
 gradient = 1
@@ -16,4 +18,4 @@ gradient_color_5 = '#ffd60a'
 [smoothing]
 monstercat = 1
 waves = 0
-gravity = 100
+gravity = 60

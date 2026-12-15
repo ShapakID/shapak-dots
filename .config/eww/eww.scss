@@ -742,3 +742,22 @@ tooltip{
   border-radius: 10px;
 }
 
+
+.dock {
+  background-color: rgba(18, 12, 32, 0.85);
+  border: 2px solid rgba(123, 47, 247, 0.8);
+  border-radius: 20px;
+  padding: 10px 16px;
+}
+.dockitem {
+  padding: 4px;
+  border-radius: 14px;
+}
+.dockitem:hover {
+  background-color: rgba(123, 47, 247, 0.35);
+}
+.dockgrid {
+  font-size: 34px;
+  color: #c9a7ff;
+  padding: 6px 10px;
+}

@@ -461,7 +461,7 @@
 (defwidget time [time]
     (eventbox :cursor "pointer"
               :onclick "./scripts/calendar.sh"
-              :width 120
+              :width 400
               :height 25
               :class "time-label"
               (label :text "${time}")
@@ -473,7 +473,7 @@
 )
 
 (defpoll get_time :interval "1s"
-                  "date +%H:%M:%S"
+                  "./scripts/dayicon.sh"
 )
 
 (defpoll get_uptime :interval "1s"
@@ -545,7 +545,7 @@
                                   )
                                   (eventbox :cursor "pointer"
                                             :class "lockscr"
-                                            :onclick "./scripts/lock.sh"
+                                            :onclick "~/.config/eww/scripts/lock.sh"
                                             :tooltip " Lock "
                                             (label :text "\\uf023")
                                   )
@@ -719,7 +719,7 @@
   "brightnessctl -m | awk -F, '{gsub(/%/, \"\", \$4); print \$4}'"
 )
 
-(defvar get_vol "")
+(defpoll get_vol :interval "1s" "pamixer --get-volume")
 
 (defpoll coretemp :interval "2s" :initial "{\"package\":0,\"cores\":[]}"
     "./scripts/coretemp.sh"
@@ -819,4 +819,42 @@
     )
     :exclusive true
     (bar)
+)
+
+(defwidget dockitem [icon cmd cls tip]
+  (eventbox :cursor "pointer" :tooltip tip
+            :onclick "~/.config/hypr/scripts/focus-or-launch.sh ${cls} ${cmd}"
+    (box :class "dockitem" :orientation "v" :space-evenly false
+      (image :path icon :image-width 44 :image-height 44 :preserve-aspect-ratio true)
+    )
+  )
+)
+
+(defwidget dock []
+  (box :class "dock" :orientation "h" :space-evenly false :spacing 10
+    (dockitem :icon "/usr/share/icons/hicolor/48x48/apps/brave-browser.png" :cmd "brave-browser" :cls "brave-browser" :tip " Brave ")
+    (dockitem :icon "/usr/share/icons/hicolor/48x48/apps/chromium.png" :cmd "chromium" :cls "chromium" :tip " Chromium ")
+    (dockitem :icon "/usr/share/icons/hicolor/256x256/apps/kitty.png" :cmd "kitty" :cls "kitty" :tip " Kitty ")
+    (dockitem :icon "/usr/share/icons/hicolor/48x48/apps/org.xfce.thunar.png" :cmd "thunar" :cls "thunar" :tip " Files ")
+    (dockitem :icon "/usr/share/icons/hicolor/48x48/apps/firefox-esr.png" :cmd "firefox-esr" :cls "firefox-esr" :tip " Firefox ")
+    (dockitem :icon "/usr/share/icons/hicolor/48x48/apps/org.xfce.mousepad.png" :cmd "mousepad" :cls "mousepad" :tip " Mousepad ")
+    (eventbox :cursor "pointer" :tooltip " Semua aplikasi "
+              :onclick "~/.config/hypr/scripts/launcher.sh"
+      (box :class "dockitem dockgrid" :orientation "v"
+        (label :text "")
+      )
+    )
+  )
+)
+
+(defwindow dockwin
+    :monitor 0
+    :stacking "overlay"
+    :geometry (geometry :anchor "bottom center"
+                        :y "12px"
+                        :width "520px"
+                        :height "76px"
+    )
+    :exclusive false
+    (dock)
 )

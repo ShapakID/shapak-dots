@@ -19,5 +19,5 @@ choice=$(wofi --dmenu --prompt "Emoji" --width 420 --height 480 --cache-file /de
 [ -z "$choice" ] && exit 0
 emoji=$(echo "$choice" | cut -d' ' -f1)
 printf '%s' "$emoji" | wl-copy
-sleep 0.15
-wtype "$emoji"
+sleep 0.3
+wtype -M ctrl -k v -m ctrl

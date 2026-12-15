@@ -12,7 +12,7 @@ names=(
 )
 
 execs=(
-  "brave"
+  "brave-browser"
   "btop"
   "/usr/bin/discord"
   "minecraft-launcher"
@@ -23,7 +23,7 @@ execs=(
 )
 
 icons=(
-  "/usr/share/icons/hicolor/128x128/apps/brave-desktop.png"
+  "/usr/share/icons/hicolor/128x128/apps/brave-browser.png"
   "/usr/share/icons/hicolor/scalable/apps/btop.svg"
   "/usr/share/icons/Dracula/scalable/apps/discord.svg"
   "/usr/share/icons/Dracula/scalable/apps/minecraft-launcher.svg"
@@ -45,9 +45,14 @@ terminal=(
 )
 
 json="["
+first=1
 
 for i in "${!names[@]}"; do
-  [[ $i -ne 0 ]] && json+=","
+  # Cuma tampilkan aplikasi yang beneran terinstall.
+  bin="${execs[$i]%% *}"
+  command -v "$bin" >/dev/null || [ -x "$bin" ] || continue
+  [[ $first -eq 0 ]] && json+=","
+  first=0
   json+="{\"name\":\"${names[$i]}\",\"exec\":\"${execs[$i]}\",\"icon\":\"${icons[$i]}\",\"terminal\":\"${terminal[$i]}\"}"
 done
 

@@ -17,12 +17,14 @@ local vol = "pamixer --get-volume"
 -----------------
 
 hl.on("hyprland.start", function () 
-hl.exec_cmd("eww open bar_widget")
+hl.exec_cmd("bash -c 'eww daemon; eww open bar_widget; eww open dockwin'")
 hl.exec_cmd("~/.config/eww/scripts/getvol.sh")
 hl.exec_cmd("~/.config/hypr/scripts/set-eww-vars.sh")
 hl.exec_cmd("~/.config/eww/scripts/workspace.sh")
 hl.exec_cmd("~/.config/eww/scripts/pfp-anim.sh")
 hl.exec_cmd("~/.config/hypr/scripts/dashboard.sh")
+hl.exec_cmd("~/.config/hypr/scripts/session-restore.py")
+hl.exec_cmd("~/.config/hypr/scripts/session-save.py")
 hl.exec_cmd("hyprpaper &")
 hl.exec_cmd("hypridle")
 hl.exec_cmd("~/.config/hypr/scripts/text_animation/anitext.sh")
@@ -216,7 +218,8 @@ hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("grim -g \"$(slurp)\" ~/Pictures/Scre
 hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"))
 hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd("~/.config/hypr/scripts/emoji.sh"))
 hl.bind("SUPER_L", hl.dsp.exec_cmd("~/.config/eww/scripts/usrctl.sh"), { release = true })
-local closeWindowBind = hl.bind(mainMod .. " + E", hl.dsp.window.close())
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"))
+hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("kitty ranger"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
@@ -326,3 +329,5 @@ hl.window_rule({ name = "dash-matrix", match = { class = "dash-matrix" }, worksp
 hl.window_rule({ name = "dash-art", match = { class = "dash-art" }, workspace = "1 silent", float = true, size = "780 780", move = "1060 150" })
 
 hl.window_rule({ name = "cava-win", match = { class = "cava-win" }, workspace = "2 silent", float = true, size = "946 500", move = "8 572" })
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("~/.config/hypr/scripts/dock-toggle.sh"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/launcher.sh"))

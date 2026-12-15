@@ -1,0 +1,8 @@
+image_size=56
+allow_images=true
+insensitive=true
+hide_scroll=true
+columns=4
+width=1200
+height=640
+prompt=Cari aplikasi...
