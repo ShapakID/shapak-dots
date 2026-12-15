@@ -18,7 +18,7 @@ local vol = "pamixer --get-volume"
 
 hl.on("hyprland.start", function () 
 hl.exec_cmd("hyprpm reload -n")
-hl.exec_cmd("bash -c 'eww daemon; eww open bar_widget; eww open dockwin'")
+hl.exec_cmd("~/.config/eww/scripts/start-eww.sh")
 hl.exec_cmd("~/.config/eww/scripts/getvol.sh")
 hl.exec_cmd("~/.config/hypr/scripts/set-eww-vars.sh")
 hl.exec_cmd("~/.config/eww/scripts/workspace.sh")
@@ -85,10 +85,13 @@ hl.config({
         },
 
         blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
+            enabled    = true,
+            size       = 8,
+            passes     = 3,
+            vibrancy   = 0.2,
+            noise      = 0.01,
+            contrast   = 0.95,
+            brightness = 0.85,
         },
     },
 
@@ -221,6 +224,7 @@ hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd("~/.config/hypr/scripts/emoji
 hl.bind("SUPER_L", hl.dsp.exec_cmd("~/.config/eww/scripts/usrctl.sh"), { release = true })
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.config/eww/scripts/lock.sh"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("kitty ranger"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
