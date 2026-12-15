@@ -6,8 +6,8 @@ CMDS = {
     "brave-browser": ["brave-browser", "--restore-last-session"],
     "chromium": ["chromium", "--restore-last-session"],
     "kitty": ["kitty"],
-    "cava-win": ["kitty", "--class", "cava-win", "-e", "bash", "-c",
-                 "tmux new-session -d -s cava 'cava' \\; split-window -v -l 2 '~/.config/hypr/scripts/nowplaying.sh' \\; set -g status off \\; attach"],
+    "cava-win": ["kitty", "--class", "cava-win", "-e",
+                 str(pathlib.Path.home() / ".config/hypr/scripts/cava-tmux.sh")],
 }
 
 env = dict(os.environ)
