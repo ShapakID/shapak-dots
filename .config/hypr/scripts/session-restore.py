@@ -30,6 +30,24 @@ def move(address, workspace):
                     f'hl.dsp.window.move({{ workspace = {workspace}, window = "address:{address}" }})'],
                    capture_output=True, env=env)
 
+def dispatch(lua):
+    subprocess.run(["hyprctl", "dispatch", lua], capture_output=True, env=env)
+
+def apply_floating(address, entry):
+    # State lama nggak punya field floating: jangan utak-atik.
+    if "floating" not in entry:
+        return
+    if not entry["floating"]:
+        dispatch(f'hl.dsp.window.float({{ action = "unset", window = "address:{address}" }})')
+        return
+    dispatch(f'hl.dsp.window.float({{ action = "set", window = "address:{address}" }})')
+    size = entry.get("size")
+    if size and len(size) == 2:
+        dispatch(f'hl.dsp.window.resize({{ x = {int(size[0])}, y = {int(size[1])}, window = "address:{address}" }})')
+    at = entry.get("at")
+    if at and len(at) == 2:
+        dispatch(f'hl.dsp.window.move({{ x = {int(at[0])}, y = {int(at[1])}, window = "address:{address}" }})')
+
 if not STATE.exists():
     raise SystemExit
 try:
@@ -54,4 +72,6 @@ for e in entries:
         new = [c for c in clients() if c["address"] not in before and c["class"] == cls]
         if new:
             move(new[0]["address"], ws)
+            time.sleep(0.3)
+            apply_floating(new[0]["address"], e)
             break

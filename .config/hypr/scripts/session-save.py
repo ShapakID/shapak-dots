@@ -18,7 +18,14 @@ def clients():
 while True:
     try:
         data = [
-            {"class": c["class"], "workspace": c["workspace"]["id"], "title": c.get("title", "")}
+            {
+                "class": c["class"],
+                "workspace": c["workspace"]["id"],
+                "title": c.get("title", ""),
+                "floating": bool(c.get("floating")),
+                "at": c.get("at"),
+                "size": c.get("size"),
+            }
             for c in clients()
             if c["class"] not in SKIP and c["workspace"]["id"] > 0
         ]
