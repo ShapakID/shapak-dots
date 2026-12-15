@@ -14,6 +14,7 @@
 #   4. salin config + font dari repo ini
 #   5. pasang aturan polkit biar tombol shutdown/sleep di bar langsung jalan
 #   6. aktifkan starship di .zshrc dan .bashrc
+#   7. coba build plugin overview hyprexpo lewat hyprpm (opsional, non-fatal)
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -112,10 +113,36 @@ for rc in ~/.zshrc ~/.bashrc; do
     fi
 done
 
+echo "==> Plugin overview hyprexpo (swipe 4 jari, Super+G)"
+# Plugin di-build buat versi Hyprland persis yang lagi jalan, jadi langkah
+# ini cuma bisa sukses dari dalam sesi Hyprland. Kalau gagal, config tetap
+# aman (blok overview di hyprland.lua dijaga cek plugin) dan gestur 3 jari
+# tetap jalan. Jalanin manual sesudah login Hyprland:
+#   hyprpm add https://github.com/sandwichfarm/hyprexpo
+#   hyprpm enable hyprexpo && hyprpm reload
+if command -v hyprpm >/dev/null; then
+    sudo apt install -y cmake meson ninja-build hyprland-dev \
+        hyprwayland-scanner libhyprgraphics-dev libpixman-1-dev \
+        libdrm-dev libinput-dev libudev-dev libwayland-dev \
+        libxkbcommon-dev liblua5.5-dev || true
+    if hyprpm list 2>/dev/null | grep -q hyprexpo; then
+        echo "    hyprexpo sudah terdaftar di hyprpm, skip add."
+    else
+        printf 'y\n' | hyprpm add https://github.com/sandwichfarm/hyprexpo || \
+            echo "    hyprpm add gagal (biasanya karena belum di sesi Hyprland), lanjut tanpa overview."
+    fi
+    hyprpm enable hyprexpo || true
+    hyprpm reload || true
+else
+    echo "    hyprpm nggak ketemu, skip overview."
+fi
+
 echo
 echo "Beres. Logout, pilih sesi Hyprland di layar login, masuk lagi."
 echo "Super+Q terminal, Super+E file manager, Super+C tutup window,"
 echo "Super+D dock, Super+R launcher, Super+; emoji, PrintScreen screenshot."
+echo "Swipe 3 jari ganti workspace, Super+Kiri/Kanan juga."
+echo "Swipe 4 jari ke atas / Super+G overview (butuh plugin hyprexpo)."
 echo "Catatan: F1/F2/F3 jadi mute/volume (kebiasaan laptop Shapak)."
 echo "Kalau laptopmu punya tombol volume beneran, hapus bind F1-F3"
 echo "di ~/.config/hypr/hyprland.lua."

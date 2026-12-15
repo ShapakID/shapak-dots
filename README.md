@@ -12,6 +12,7 @@ Yang ada di versi ini:
 - Dashboard permanen di workspace 1: fastfetch, jam, Reina animasi, cava warna lore Reina plus now playing
 - Session saver: posisi Brave, Chromium, Kitty, dan cava dicatat tiap 10 detik dan dikembalikan ke workspace-nya pas boot berikutnya
 - Emoji picker yang langsung nempel ke kolom aktif
+- Gestur touchpad: swipe 3 jari kiri/kanan ganti workspace, swipe 4 jari ke atas buka overview grid semua workspace (plugin hyprexpo), swipe 4 jari ke bawah batalin. Overview juga bisa dibuka pakai `Super+G`, navigasi pakai tombol panah/hjkl + Enter
 - Lock screen wallpaper sama kayak desktop, tanpa sleep otomatis pas idle
 - Tombol shutdown/sleep di bar langsung jalan tanpa dialog konfirmasi
 
@@ -35,7 +36,7 @@ cd shapak-dots
 ./install.sh
 ```
 
-Satu script itu ngerjain semuanya: install paket lewat apt, build EWW dari source (Kali nggak punya paket eww, bagian ini yang paling lama), backup config lama yang bakal ditimpa, salin config + font, pasang aturan polkit buat tombol power, dan aktifkan starship di shell. Habis itu logout, pilih sesi Hyprland di layar login, masuk lagi.
+Satu script itu ngerjain semuanya: install paket lewat apt, build EWW dari source (Kali nggak punya paket eww, bagian ini yang paling lama), backup config lama yang bakal ditimpa, salin config + font, pasang aturan polkit buat tombol power, aktifkan starship di shell, dan coba build plugin overview hyprexpo lewat hyprpm. Habis itu logout, pilih sesi Hyprland di layar login, masuk lagi.
 
 Butuh koneksi internet dan password sudo. Di mesin yang belum punya EWW, build-nya bisa makan waktu belasan menit tergantung CPU.
 
@@ -46,6 +47,7 @@ Catatan jujur:
 - F1/F2/F3 jadi mute/volume per 1%, karena laptop Shapak ngirim keycode F biasa. Kalau laptopmu punya tombol volume beneran, hapus bind F1-F3 di `~/.config/hypr/hyprland.lua` biar F1-F3 balik jadi function key.
 - Layout keyboard `us,th` warisan Mon4sm, Super+Space ganti layout. Ganti ke `us` aja di hyprland.lua kalau nggak butuh Thai.
 - Jam bar ngikutin timezone sistem. Set timezone mesinmu sendiri, misalnya `sudo timedatectl set-timezone Asia/Makassar`.
+- Overview 4 jari pakai plugin [hyprexpo](https://github.com/sandwichfarm/hyprexpo) yang di-build buat versi Hyprland persis yang lagi jalan. install.sh nyoba build otomatis, tapi kalau kamu jalanin script-nya dari luar sesi Hyprland, langkah itu bisa gagal dan script lanjut tanpa overview (config tetap aman, gestur 3 jari tetap jalan). Sesudah login Hyprland, jalanin manual: `hyprpm add https://github.com/sandwichfarm/hyprexpo`, `hyprpm enable hyprexpo`, `hyprpm reload`, terus reload config. Habis Hyprland ke-update lewat apt, plugin harus di-rebuild pakai `hyprpm update`.
 
 ## Keybind
 
@@ -56,6 +58,9 @@ Catatan jujur:
 - `Super+R` launcher aplikasi
 - `Super+;` emoji picker
 - `Super+1` sampai `Super+6` pindah workspace
+- `Super+Kiri`/`Super+Kanan` workspace sebelumnya/berikutnya, `Super+Atas`/`Super+Bawah` pindah fokus window
+- `Super+G` overview semua workspace (butuh plugin hyprexpo)
+- Swipe 3 jari kiri/kanan ganti workspace, swipe 4 jari ke atas overview, ke bawah batalin
 - `Super+F` ranger di Kitty
 - `PrintScreen` Flameshot, `Super+A` screenshot area pakai grim+slurp
 - `F1` mute, `F2`/`F3` volume turun/naik 1%
@@ -72,6 +77,7 @@ Catatan jujur:
 ## Credit
 
 - [Mon4sm](https://github.com/Mon4sm) — config asli [monasm-dots](https://github.com/Mon4sm/monasm-dots), lisensi MIT
+- [sandwichfarm/hyprexpo](https://github.com/sandwichfarm/hyprexpo) — plugin overview workspace, lisensi BSD-3-Clause
 - Wallpaper: [Wallhaven qr5ld5](https://wallhaven.cc/w/qr5ld5)
 - Reina GIF: Tenor
 

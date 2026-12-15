@@ -17,6 +17,7 @@ local vol = "pamixer --get-volume"
 -----------------
 
 hl.on("hyprland.start", function () 
+hl.exec_cmd("hyprpm reload -n")
 hl.exec_cmd("bash -c 'eww daemon; eww open bar_widget; eww open dockwin'")
 hl.exec_cmd("~/.config/eww/scripts/getvol.sh")
 hl.exec_cmd("~/.config/hypr/scripts/set-eww-vars.sh")
@@ -227,9 +228,9 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("~/.config/hypr/scripts/kb-switch
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
--- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+-- Switch workspace with mainMod + left/right, move focus with mainMod + up/down
+hl.bind(mainMod .. " + left",  hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + right", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
@@ -331,3 +332,58 @@ hl.window_rule({ name = "dash-art", match = { class = "dash-art" }, workspace = 
 hl.window_rule({ name = "cava-win", match = { class = "cava-win" }, workspace = "2 silent", float = true, size = "946 500", move = "8 572" })
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("~/.config/hypr/scripts/dock-toggle.sh"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/launcher.sh"))
+
+------------------
+---  GESTURES  ---
+------------------
+
+-- 3-finger horizontal swipe: switch workspace (native, follows your fingers)
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.config({
+    gestures = {
+        workspace_swipe_create_new = false, -- stop at workspace 6, no endless empties
+    },
+})
+
+-- 4-finger swipe up: hyprexpo overview grid, swipe down: cancel.
+-- Guarded so the config still loads clean if the plugin is missing/broken.
+local hyprexpo_loaded = false
+for _, plugin in ipairs(hl.get_loaded_plugins()) do
+    if plugin.name == "hyprexpo" then
+        hyprexpo_loaded = true
+        break
+    end
+end
+
+if hyprexpo_loaded then
+    hl.config({
+        plugin = {
+            hyprexpo = {
+                columns = 3,
+                rows = 2,
+                dynamic_grid = 0,
+                skip_empty = 0,
+                gaps_in = 5,
+                gaps_out = 10,
+                bg_col = "rgb(111111)",
+                workspace_method = "center current",
+                show_workspace_names = 1,
+            },
+        },
+    })
+    hl.plugin.hyprexpo.gesture({ fingers = 4, direction = "up",   action = "expo" })
+    hl.plugin.hyprexpo.gesture({ fingers = 4, direction = "down", action = "cancel" })
+    hl.bind(mainMod .. " + G", function() hl.plugin.hyprexpo.expo("toggle") end)
+    hl.define_submap("hyprexpo", function()
+        hl.bind("left",   function() hl.plugin.hyprexpo.kb_focus("left") end)
+        hl.bind("right",  function() hl.plugin.hyprexpo.kb_focus("right") end)
+        hl.bind("up",     function() hl.plugin.hyprexpo.kb_focus("up") end)
+        hl.bind("down",   function() hl.plugin.hyprexpo.kb_focus("down") end)
+        hl.bind("h",      function() hl.plugin.hyprexpo.kb_focus("left") end)
+        hl.bind("l",      function() hl.plugin.hyprexpo.kb_focus("right") end)
+        hl.bind("k",      function() hl.plugin.hyprexpo.kb_focus("up") end)
+        hl.bind("j",      function() hl.plugin.hyprexpo.kb_focus("down") end)
+        hl.bind("return", function() hl.plugin.hyprexpo.kb_confirm() end)
+        hl.bind("escape", function() hl.plugin.hyprexpo.expo("cancel") end)
+    end)
+end
