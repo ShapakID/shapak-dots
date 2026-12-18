@@ -19,6 +19,7 @@ local vol = "pamixer --get-volume"
 hl.on("hyprland.start", function () 
 hl.exec_cmd("hyprpm reload -n")
 hl.exec_cmd("~/.config/eww/scripts/start-eww.sh")
+    hl.exec_cmd("~/.config/eww/scripts/eww-watchdog.sh")
 hl.exec_cmd("~/.config/eww/scripts/getvol.sh")
 hl.exec_cmd("~/.config/hypr/scripts/set-eww-vars.sh")
 hl.exec_cmd("~/.config/eww/scripts/workspace.sh")
